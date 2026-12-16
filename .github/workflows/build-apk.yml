@@ -31,6 +31,11 @@ jobs:
       - name: Install deps
         run: |
           npm install @capacitor/core@^5 @capacitor/cli@^5 @capacitor/android@^5
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html styles.css game.js ui.js manifest.json sw.js www/
+          cp icon-192.png icon-512.png www/ 2>/dev/null || true
       - name: Add Android platform
         run: |
           npx cap add android
