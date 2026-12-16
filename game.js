@@ -105,6 +105,8 @@ class Game {
   }
   holdPiece() {
     if (this.over || this.paused || this.holdUsed) return;
+    this.locking = false;
+    this.lockDelay = 0;
     this.holdUsed = true;
     const prev = this.hold;
     this.hold = this.current.type;

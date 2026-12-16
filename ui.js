@@ -70,12 +70,17 @@ applyTheme();
 
 // ---------- sizing ----------
 function resizeBoard(){
-  const wrap = document.querySelector('.board-wrap');
-  const maxH = window.innerHeight * 0.62;
-  const maxW = window.innerWidth * 0.5;
-  let h = Math.min(maxH, 600);
-  let w = h * (NC/NR);
-  if (w > maxW) { w = maxW; h = w * (NR/NC); }
+  let w, h;
+  if (window.innerWidth < 720) {
+    w = Math.min(window.innerWidth * 0.86, 320);
+    h = w * (NR/NC);
+  } else {
+    const maxH = window.innerHeight * 0.78;
+    const maxW = window.innerWidth * 0.42;
+    h = Math.min(maxH, 600);
+    w = h * (NC/NR);
+    if (w > maxW) { w = maxW; h = w * (NR/NC); }
+  }
   boardCanvas.style.width = w + 'px';
   boardCanvas.style.height = h + 'px';
 }
