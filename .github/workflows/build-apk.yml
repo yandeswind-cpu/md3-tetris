@@ -30,7 +30,7 @@ jobs:
           (yes | sdkmanager --licenses) || true
       - name: Install deps
         run: |
-          npm install @capacitor/core@^5 @capacitor/cli@^5 @capacitor/android@^5 typescript
+          npm install @capacitor/core@^5 @capacitor/cli@^5 @capacitor/android@^5
       - name: Add Android platform
         run: |
           npx cap add android
