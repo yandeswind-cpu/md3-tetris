@@ -26,16 +26,16 @@ jobs:
       - name: Verify Android SDK
         run: |
           ls $ANDROID_HOME
-          echo "PATH=$PATH"
           export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH
-          sdkmanager --licenses <<< 'y' || true
-      - name: Install Capacitor deps
+          (yes | sdkmanager --licenses) || true
+      - name: Install deps
         run: |
-          npm install @capacitor/core@^5 @capacitor/cli@^5 @capacitor/android@^5
-      - name: Init Capacitor
+          npm install @capacitor/core@^5 @capacitor/cli@^5 @capacitor/android@^5 typescript
+      - name: Add Android platform
         run: |
-          npx cap init md3-tetris com.example.md3tetris --web-dir . || true
           npx cap add android
+      - name: Sync web assets
+        run: |
           npx cap sync
       - name: Build APK
         run: |
