@@ -53,6 +53,8 @@ class Game {
     this.spawn();
   }
   spawn() {
+    this.locking = false;
+    this.lockDelay = 0;
     const type = this.nextQueue.shift();
     this.nextQueue.push(this.bag.next());
     const shape = SHAPES[type].map(r=>r.slice());
@@ -83,6 +85,7 @@ class Game {
   rotateCW() {
     if (this.over || this.paused) return;
     const newShape = rotate(this.current.shape);
+    // wall kicks
     const kicks = [0, -1, 1, -2, 2];
     for (const k of kicks) {
       if (!this.collide(this.pos.x + k, this.pos.y, newShape)) {
@@ -123,10 +126,12 @@ class Game {
     for (let r=0; r<shape.length; r++) for (let c=0; c<shape[r].length; c++) {
       if (shape[r][c]) {
         const y = this.pos.y + r;
-        if (y < 0) { this.over = true; return; }
+        if (y < 0) { this.over = true; this.locking = false; this.lockDelay = 0; return; }
         this.board[y][this.pos.x+c] = this.current.type;
       }
     }
+    this.locking = false;
+    this.lockDelay = 0;
     this.clearLines();
     this.spawn();
   }
@@ -148,6 +153,7 @@ class Game {
       this.lines += cleared;
       this.combo++;
       if (this.combo > 1) this.score += 50 * (this.combo-1) * this.level;
+      // level up
       const newLevel = Math.floor(this.lines / 10) + 1;
       if (newLevel > this.level) { this.level = newLevel; this.updateSpeed(); }
       return { cleared, gain, combo: this.combo };
@@ -162,6 +168,7 @@ class Game {
   tick(dt) {
     if (this.over || this.paused) return null;
     this.dropTimer += dt;
+    // lock delay handling
     if (this.locking) {
       this.lockDelay += dt;
       if (this.lockDelay > 500) { this.lock(); return { locked: true }; }

@@ -1,4 +1,5 @@
 :root {
+  /* MD3 color roles - dark scheme default */
   --md-sys-color-primary: #D0BCFF;
   --md-sys-color-on-primary: #381E72;
   --md-sys-color-primary-container: #4F378B;
@@ -168,6 +169,7 @@ canvas { display: block; image-rendering: pixelated; }
 .tbtn:active { transform: scale(.96); }
 .tbtn.wide { grid-column: span 2; }
 
+/* Shop dialog */
 .md-dialog {
   border: none; border-radius: var(--md-shape-extra-large);
   background: var(--md-sys-color-surface-container-high);
@@ -189,20 +191,29 @@ canvas { display: block; image-rendering: pixelated; }
 .shop-item .name { font-weight: 500; font-size: 14px; }
 .shop-item .desc { font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
 .shop-item .price { font-weight: 700; color: #FFD700; }
+.shop-item .price { font-weight: 700; color: #FFD700; }
 .shop-item button { margin-top: 4px; }
 
 .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
 .switch-row select { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border: 1px solid var(--md-sys-color-outline); border-radius: var(--md-shape-small); padding: 6px; }
 
+/* Responsive */
 @media (max-width: 720px) {
-  .main { flex-direction: column; align-items: center; padding: 8px; gap: 8px; }
-  .side { flex-direction: row; width: 100%; justify-content: center; }
+  .main { flex-direction: column; align-items: center; padding: 6px; gap: 6px; overflow: auto; }
+  .side { flex-direction: row; width: 100%; justify-content: center; gap: 6px; flex-wrap: wrap; }
   .side.left, .side.right { width: 100%; }
-  .card { flex: 1; }
-  #boardCanvas { width: min(60vw, 280px); height: auto; }
-  .touch-controls { grid-template-columns: repeat(4, 1fr); }
+  .card { flex: 1 1 0; min-width: 0; padding: 8px; }
+  .hold-card canvas, .next-card canvas { margin: 0 auto; }
+  #boardCanvas { width: min(78vw, 320px); height: auto; }
+  .touch-controls { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 8px 8px; }
+  .tbtn { padding: 12px 6px; font-size: 16px; }
 }
 @media (max-width: 420px) {
+  .top-app-bar { padding: 8px 12px; gap: 8px; }
   .top-app-bar .title { font-size: 18px; }
+  .coins-chip { padding: 4px 8px; font-size: 13px; }
   .side { flex-wrap: wrap; }
+  .card { flex: 1 1 45%; }
+  #boardCanvas { width: min(86vw, 280px); height: auto; }
+  .overlay-card { padding: 16px; min-width: 0; width: 90vw; }
 }
