@@ -1,0 +1,6 @@
+{
+  "appId": "com.example.md3tetris",
+  "appName": "MD3 Tetris",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
