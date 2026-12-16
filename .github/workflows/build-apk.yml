@@ -42,6 +42,18 @@ jobs:
       - name: Add Android platform
         run: |
           npx cap add android
+      - name: Replace app icons
+        run: |
+          python3 - <<'PY'
+          import shutil, glob, os
+          src = "icon-512.png"
+          res = "android/app/src/main/res"
+          for d in glob.glob(os.path.join(res, "mipmap-*")):
+              for name in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                  dst = os.path.join(d, name)
+                  shutil.copyfile(src, dst)
+                  print("replaced", dst)
+          PY
       - name: Sync web assets
         run: |
           npx cap sync
