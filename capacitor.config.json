@@ -1,6 +1,6 @@
 {
   "appId": "com.example.md3tetris",
   "appName": "MD3 Tetris",
-  "webDir": "www",
-  "bundledWebRuntime": false
+  "webDir": ".",
+  "server": { "androidScheme": "https" }
 }
