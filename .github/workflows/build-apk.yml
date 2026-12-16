@@ -49,7 +49,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --offline 2>/dev/null || ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
