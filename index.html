@@ -1,1 +1,107 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1C1B1F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MD3 Tetris — Монеты</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top-app-bar">
+      <div class="title">Tetris</div>
+      <div class="coins-chip" id="coinsChip">
+        <span class="coin-icon">●</span>
+        <span id="coinsValue">0</span>
+      </div>
+      <button class="icon-btn" id="btnSettings" aria-label="Настройки">⚙</button>
+    </header>
+
+    <main class="main">
+      <aside class="side left">
+        <div class="card hold-card">
+          <div class="card-label">Удержать</div>
+          <canvas id="holdCanvas" width="80" height="80"></canvas>
+        </div>
+        <div class="card stats-card">
+          <div class="stat"><span class="stat-label">Очки</span><span class="stat-value" id="score">0</span></div>
+          <div class="stat"><span class="stat-label">Линии</span><span class="stat-value" id="lines">0</span></div>
+          <div class="stat"><span class="stat-label">Уровень</span><span class="stat-value" id="level">1</span></div>
+          <div class="stat"><span class="stat-label">Рекорд</span><span class="stat-value" id="best">0</span></div>
+        </div>
+      </aside>
+
+      <section class="board-wrap">
+        <canvas id="boardCanvas" width="300" height="600"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card" id="overlayCard">
+            <h2 id="overlayTitle">MD3 Tetris</h2>
+            <p id="overlayMsg">Нажмите «Играть», чтобы начать</p>
+            <div class="overlay-actions" id="overlayActions"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side right">
+        <div class="card next-card">
+          <div class="card-label">Следующие</div>
+          <canvas id="nextCanvas" width="80" height="240"></canvas>
+        </div>
+        <div class="card power-card">
+          <div class="card-label">Магазин</div>
+          <button class="filled-btn small" id="btnShop">Открыть</button>
+          <button class="filled-btn small" id="btnContinue" disabled>Продолжить (50●)</button>
+        </div>
+      </aside>
+    </main>
+
+    <nav class="touch-controls" id="touchControls">
+      <button class="tbtn" data-act="left">◀</button>
+      <button class="tbtn" data-act="rotate">⟳</button>
+      <button class="tbtn" data-act="down">▼</button>
+      <button class="tbtn" data-act="right">▶</button>
+      <button class="tbtn wide" data-act="drop">Сброс</button>
+      <button class="tbtn" data-act="hold">Удержать</button>
+    </nav>
+  </div>
+
+  <dialog id="shopDialog" class="md-dialog">
+    <div class="dialog-head">
+      <h3>Магазин</h3>
+      <button class="icon-btn" id="btnCloseShop">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="shop-balance">Баланс: <strong id="shopCoins">0</strong> ●</div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </dialog>
+
+  <dialog id="settingsDialog" class="md-dialog">
+    <div class="dialog-head">
+      <h3>Настройки</h3>
+      <button class="icon-btn" id="btnCloseSettings">✕</button>
+    </div>
+    <div class="dialog-body">
+      <label class="switch-row"><span>Звук</span><input type="checkbox" id="optSound" checked /></label>
+      <label class="switch-row"><span>Вибрация</span><input type="checkbox" id="optVibrate" checked /></label>
+      <label class="switch-row"><span>Тема</span>
+        <select id="optTheme">
+          <option value="dark">Тёмная</option>
+          <option value="light">Светлая</option>
+        </select>
+      </label>
+      <label class="switch-row"><span>Показывать призрак</span><input type="checkbox" id="optGhost" checked /></label>
+    </div>
+  </dialog>
+
+  <script src="game.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
